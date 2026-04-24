@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+server.out.log
+server.err.log
+.server.pid
+tools/
+submission_bundle/
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/*.tfvars
+!terraform/terraform.tfvars.example

@@ -1,0 +1,85 @@
+AMZN Stock Agent Summary Responses
+Generated: 2026-04-23
+Mode: local
+Auth: disabled
+
+This file is a concise companion to `local_agent_responses.txt`.
+It summarizes the local validation runs in a reviewer-friendly format.
+
+============================================================
+Question: What is the stock price for Amazon right now?
+Answer summary:
+- The agent returned a live AMZN market quote from yfinance.
+- Reported price: 255.08 USD
+- Previous close: 254.6911 USD
+- Exchange: NMS
+Primary source:
+- yfinance realtime quote tool
+Notes:
+- This is a live market-data tool response, so the exact value is time-sensitive.
+
+============================================================
+Question: What were the stock prices for Amazon in Q4 last year?
+Answer summary:
+- The agent returned a historical daily AMZN price series for Q4 2025.
+- Date range used: 2025-10-01 through 2026-01-01
+- Example closes from the returned series:
+  - 2025-10-01: 220.63
+  - 2025-10-31: 244.22
+  - 2025-12-31: 230.82
+Primary source:
+- yfinance historical price tool
+Notes:
+- Because the run date was 2026-04-23, "last year" was interpreted as 2025.
+- The raw evidence includes the full returned row set.
+
+============================================================
+Question: Compare Amazon's recent stock performance to what analysts predicted in their reports
+Answer summary:
+- In local mode, the agent did not synthesize a direct analyst-consensus comparison.
+- It retrieved supporting passages about stock-price volatility, analyst estimate changes,
+  and historical stock performance from Amazon's investor materials.
+- The strongest retrieved support was:
+  - Amazon's 2024 stock price performance graph
+  - risk disclosures noting stock-price sensitivity to analyst estimates and recommendations
+Primary sources:
+- Amazon-2024-Annual-Report.pdf, page 26
+- Amazon-2024-Annual-Report.pdf, page 90
+Notes:
+- This is a useful retrieval validation case, but not the strongest example of final answer quality.
+- It shows that the system avoids inventing analyst predictions that are not clearly present in the source set.
+
+============================================================
+Question: I'm researching AMZN give me the current price and any relevant information about their AI business
+Answer summary:
+- The agent returned a live AMZN quote and supplemented it with retrieved investor-relations material.
+- Reported price: 255.08 USD
+- The retrieved passages referenced Amazon's broader technology and AWS context, but did not
+  produce a polished narrative specifically focused on AI strategy in local mode.
+Primary sources:
+- yfinance realtime quote tool
+- AMZN-Q2-2025-Earnings-Release.pdf, page 3
+- AMZN-Q3-2025-Earnings-Release.pdf, page 4
+Notes:
+- This run is best interpreted as a mixed tool-plus-retrieval validation rather than a final UX sample.
+
+============================================================
+Question: What is the total amount of office space Amazon owned in North America in 2024?
+Answer summary:
+- The agent retrieved the correct value from Amazon's 2024 Annual Report.
+- Reported owned office space in North America: 9,104 thousand square feet
+Primary source:
+- Amazon-2024-Annual-Report.pdf, page 30
+Notes:
+- This is the strongest RAG validation example in the local evidence set because the answer,
+  citation, and supporting table align cleanly.
+
+============================================================
+How to read this evidence
+- `summary_responses.txt` is the short version for reviewers.
+- `local_agent_responses.txt` is the raw appendix with full SSE output for each run.
+- Together they show:
+  - tool execution
+  - document retrieval
+  - streaming responses
+  - grounded source usage in local mode

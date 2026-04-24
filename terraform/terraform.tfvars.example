@@ -1,0 +1,12 @@
+# Example production variables. Copy to terraform.tfvars and edit.
+aws_region = "us-east-1"
+project_name = "amzn_stock_agent"
+enable_agentcore_runtime = false
+container_image_uri = ""
+llm_provider = "bedrock"
+bedrock_model_id = "us.amazon.nova-lite-v1:0"
+langfuse_public_key = ""
+langfuse_secret_key = ""
+create_demo_user = true
+demo_user_email = "demo@example.com"
+demo_user_temp_password = "ChangeMe123!"
